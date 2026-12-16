@@ -13,6 +13,7 @@ find_package(ament_cmake REQUIRED)
 
 install(DIRECTORY
   urdf
+  xacro
   launch
   rviz
   meshes

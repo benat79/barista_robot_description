@@ -1,0 +1,109 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="barista_robot">
+
+  <!-- Argument that decides whether the laser is included -->
+  <xacro:arg name="include_laser" default="true"/>
+
+  <!-- Include all macro files -->
+  <xacro:include filename="$(find barista_robot_description)/xacro/drive_wheel.xacro"/>
+  <xacro:include filename="$(find barista_robot_description)/xacro/caster_wheel.xacro"/>
+  <xacro:include filename="$(find barista_robot_description)/xacro/standoff_rod.xacro"/>
+  <xacro:include filename="$(find barista_robot_description)/xacro/cup_holder_tray.xacro"/>
+  <xacro:include filename="$(find barista_robot_description)/xacro/laser_scanner.xacro"/>
+
+  <!-- ============ MATERIALS ============ -->
+  <material name="blue">
+    <color rgba="0.0 0.0 0.8 1.0"/>
+  </material>
+  <material name="dark_gray">
+    <color rgba="0.2 0.2 0.2 1.0"/>
+  </material>
+  <material name="light_gray">
+    <color rgba="0.7 0.7 0.7 1.0"/>
+  </material>
+
+  <!-- ============ MAIN BODY ============ -->
+  <xacro:property name="body_radius" value="0.178"/>
+  <xacro:property name="body_height" value="0.155"/>
+
+  <link name="base_link"/>
+
+  <joint name="base_link_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="body_link"/>
+    <origin xyz="0 0 0" rpy="0 0 0"/>
+  </joint>
+
+  <link name="body_link">
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="${body_radius}" length="${body_height}"/></geometry>
+      <material name="blue"/>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <geometry><cylinder radius="${body_radius}" length="${body_height}"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" rpy="0 0 0"/>
+      <mass value="1.0"/>
+      <inertia ixx="0.00992" ixy="0" ixz="0" iyy="0.00992" iyz="0" izz="0.015842"/>
+    </inertial>
+  </link>
+
+  <!-- ============ MACRO CALLS ============ -->
+  <xacro:drive_wheel prefix="left"  y_position="0.17"/>
+  <xacro:drive_wheel prefix="right" y_position="-0.17"/>
+
+  <xacro:caster_wheel prefix="front" x_position="0.13"/>
+  <xacro:caster_wheel prefix="back"  x_position="-0.13"/>
+
+  <xacro:standoff_rod prefix="1" x_position="0.1"  y_position="0.1"  rod_radius="0.010" rod_length="0.220"/>
+  <xacro:standoff_rod prefix="2" x_position="0.1"  y_position="-0.1" rod_radius="0.010" rod_length="0.220"/>
+  <xacro:standoff_rod prefix="3" x_position="-0.1" y_position="0.1"  rod_radius="0.010" rod_length="0.220"/>
+  <xacro:standoff_rod prefix="4" x_position="-0.1" y_position="-0.1" rod_radius="0.010" rod_length="0.220"/>
+
+  <xacro:cup_holder_tray prefix="cup_holder_tray"/>
+
+  <!-- The laser is only added if the argument says so -->
+  <xacro:if value="$(arg include_laser)">
+    <xacro:laser_scanner prefix="laser" x_position="0.08" z_position="0.0775"/>
+  </xacro:if>
+
+  <!-- ============ GAZEBO PLUGINS ============ -->
+  <gazebo>
+    <plugin filename="gz-sim-diff-drive-system"
+            name="gz::sim::systems::DiffDrive">
+      <left_joint>left_wheel_joint</left_joint>
+      <right_joint>right_wheel_joint</right_joint>
+      <wheel_separation>0.34</wheel_separation>
+      <wheel_radius>0.0352</wheel_radius>
+      <topic>cmd_vel</topic>
+      <publish_odom>true</publish_odom>
+      <publish_odom_tf>true</publish_odom_tf>
+      <publish_wheel_tf>true</publish_wheel_tf>
+      <odom_topic>odom</odom_topic>
+      <tf_topic>tf</tf_topic>
+      <frame_id>odom</frame_id>
+      <child_frame_id>base_link</child_frame_id>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+      <topic>/joint_states</topic>
+      <update_rate>30</update_rate>
+      <joint_name>left_wheel_joint</joint_name>
+      <joint_name>right_wheel_joint</joint_name>
+    </plugin>
+  </gazebo>
+
+  <gazebo>
+    <plugin filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+  </gazebo>
+
+</robot>

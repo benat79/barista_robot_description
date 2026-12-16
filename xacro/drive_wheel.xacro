@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="barista_robot">
+
+  <!-- Wheel dimensions, defined once and reused -->
+  <xacro:property name="wheel_radius" value="0.0352"/>
+  <xacro:property name="wheel_width"  value="0.0206"/>
+
+  <!-- Generates one drive wheel. The caller decides name and side. -->
+  <xacro:macro name="drive_wheel" params="prefix y_position">
+
+    <joint name="${prefix}_wheel_joint" type="continuous">
+      <parent link="body_link"/>
+      <child link="${prefix}_wheel"/>
+      <origin xyz="0 ${y_position} -0.0775" rpy="0 0 0"/>
+      <axis xyz="0 1 0"/>
+    </joint>
+
+    <link name="${prefix}_wheel">
+      <visual>
+        <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+        <material name="dark_gray"/>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+        <geometry>
+          <cylinder radius="${wheel_radius}" length="${wheel_width}"/>
+        </geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="1.5707 0 0"/>
+        <mass value="0.1"/>
+        <inertia ixx="0.000034512" ixy="0" ixz="0"
+                 iyy="0.000034512" iyz="0" izz="0.000061952"/>
+      </inertial>
+    </link>
+
+  </xacro:macro>
+
+</robot>

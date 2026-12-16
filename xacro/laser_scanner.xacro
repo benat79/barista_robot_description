@@ -1,0 +1,60 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="barista_robot">
+
+  <xacro:macro name="laser_scanner" params="prefix x_position z_position">
+
+    <joint name="${prefix}_joint" type="fixed">
+      <parent link="body_link"/>
+      <child link="${prefix}_link"/>
+      <origin xyz="${x_position} 0 ${z_position}" rpy="0 0 0"/>
+    </joint>
+
+    <link name="${prefix}_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <mesh filename="package://barista_robot_description/meshes/slamtec_rplidar_a2m8.dae"/>
+        </geometry>
+      </visual>
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry><cylinder radius="0.03" length="0.04"/></geometry>
+      </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.1"/>
+        <inertia ixx="0.0001" ixy="0" ixz="0" iyy="0.0001" iyz="0" izz="0.0001"/>
+      </inertial>
+    </link>
+
+    <!-- The Gazebo sensor goes inside the macro too, so that disabling
+         the laser also removes the /scan topic -->
+    <gazebo reference="${prefix}_link">
+      <sensor name="laser_scanner" type="gpu_lidar">
+        <pose relative_to="${prefix}_link">0 0 0 0 0 0</pose>
+        <gz_frame_id>${prefix}_link</gz_frame_id>
+        <always_on>1</always_on>
+        <visualize>true</visualize>
+        <update_rate>30</update_rate>
+        <topic>scan</topic>
+        <ray>
+          <scan>
+            <horizontal>
+              <samples>360</samples>
+              <resolution>1</resolution>
+              <min_angle>-3.14</min_angle>
+              <max_angle>3.14</max_angle>
+            </horizontal>
+          </scan>
+          <range>
+            <min>0.12</min>
+            <max>10.0</max>
+            <resolution>0.01</resolution>
+          </range>
+        </ray>
+      </sensor>
+    </gazebo>
+
+  </xacro:macro>
+
+</robot>
