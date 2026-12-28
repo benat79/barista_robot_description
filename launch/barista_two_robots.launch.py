@@ -92,4 +92,12 @@ def generate_launch_description():
         arguments=bridge_topics,
         parameters=[{'use_sim_time': True}]))
 
+    actions.append(Node(
+        package='rviz2',
+        executable='rviz2',
+        name='rviz',
+        output='screen',
+        arguments=['-d', os.path.join(pkg_share, 'rviz', 'two_robots.rviz')],
+        parameters=[{'use_sim_time': True}]))
+
     return LaunchDescription(actions)

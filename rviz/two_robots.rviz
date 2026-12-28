@@ -1,0 +1,101 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Value: true
+      Cell Size: 1
+      Plane Cell Count: 10
+      Offset:
+        X: 0
+        Y: 0
+        Z: -0.113
+    - Class: rviz_default_plugins/RobotModel
+      Name: Rick
+      Enabled: true
+      Value: true
+      Description Source: Topic
+      Description Topic:
+        Value: /rick/robot_description
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      TF Prefix: rick
+      Visual Enabled: true
+    - Class: rviz_default_plugins/RobotModel
+      Name: Morty
+      Enabled: true
+      Value: true
+      Description Source: Topic
+      Description Topic:
+        Value: /morty/robot_description
+        Depth: 5
+        Durability Policy: Transient Local
+        History Policy: Keep Last
+        Reliability Policy: Reliable
+      TF Prefix: morty
+      Visual Enabled: true
+    - Class: rviz_default_plugins/LaserScan
+      Name: Rick laser
+      Enabled: true
+      Value: true
+      Topic:
+        Value: /rick/scan
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+      Style: Flat Squares
+      Size (m): 0.04
+      Color Transformer: FlatColor
+      Color: 255; 0; 0
+    - Class: rviz_default_plugins/LaserScan
+      Name: Morty laser
+      Enabled: true
+      Value: true
+      Topic:
+        Value: /morty/scan
+        Depth: 5
+        Durability Policy: Volatile
+        History Policy: Keep Last
+        Reliability Policy: Best Effort
+      Style: Flat Squares
+      Size (m): 0.04
+      Color Transformer: FlatColor
+      Color: 0; 100; 255
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Value: true
+      Marker Scale: 0.4
+      Show Names: false
+      Show Axes: true
+      Show Arrows: false
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: world
+    Frame Rate: 30
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Name: Current View
+      Distance: 4
+      Focal Point:
+        X: 0.75
+        Y: 0
+        Z: 0.1
+      Pitch: 0.5
+      Yaw: 5.2
+Window Geometry:
+  Width: 1200
+  Height: 800
