@@ -4,9 +4,11 @@
   <!-- Argument that decides whether the laser is included -->
   <xacro:arg name="include_laser" default="true"/>
 
-    <!-- Robot name and color, so the same model can be spawned twice -->
+  <!-- Robot name and color, so the same model can be spawned twice -->
   <xacro:arg name="robot_name" default=""/>
   <xacro:arg name="robot_color" default="blue"/>
+  <!-- Gazebo needs this system only once per world, not once per robot -->
+  <xacro:arg name="sensors_system" default="true"/>
   <xacro:property name="robot_name" value="$(arg robot_name)"/>
   <!-- "rick/" when there is a name, empty when there is not -->
   <xacro:property name="ns" value="${robot_name + '/' if robot_name else ''}"/>
@@ -109,11 +111,14 @@
     </plugin>
   </gazebo>
 
-  <gazebo>
-    <plugin filename="gz-sim-sensors-system"
-            name="gz::sim::systems::Sensors">
-      <render_engine>ogre2</render_engine>
-    </plugin>
-  </gazebo>
+  <!-- Only one robot per world may load this system -->
+  <xacro:if value="$(arg sensors_system)">
+    <gazebo>
+      <plugin filename="gz-sim-sensors-system"
+              name="gz::sim::systems::Sensors">
+        <render_engine>ogre2</render_engine>
+      </plugin>
+    </gazebo>
+  </xacro:if>
 
 </robot>
